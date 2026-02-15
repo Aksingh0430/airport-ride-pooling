@@ -508,26 +508,3 @@ app:
 4. **Instant Matching**: Passengers matched immediately
 5. **Fixed Capacity**: All cabs have same capacity (4 seats, 6 luggage)
 6. **No Preferences**: No gender, smoking, or other preference matching
-
-## 🚀 Future Enhancements
-
-1. **Real-time tracking**: WebSocket for live updates
-2. **ML-based pricing**: Predictive surge pricing
-3. **Advanced routing**: Integration with Google Maps API
-4. **Driver assignment**: Cab and driver management
-5. **Rating system**: Passenger and driver ratings
-6. **Payment integration**: Stripe/PayPal integration
-7. **Notifications**: SMS/Email alerts
-8. **Analytics dashboard**: Business intelligence
-
-## 📄 License
-
-MIT License - see LICENSE file
-
-## 👥 Contact
-
-For questions or support, please contact: support@airport-ridepooling.com
-
----
-
-**Built with ❤️ using Spring Boot**
