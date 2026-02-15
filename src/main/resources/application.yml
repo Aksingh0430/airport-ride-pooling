@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: airport-ride-pooling
+  
+  datasource:
+    url: jdbc:h2:mem:ridepooling
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+  
+  cache:
+    type: simple
+    cache-names:
+      - routes
+      - pools
+
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 10
+    max-connections: 10000
+    accept-count: 100
+
+# Application specific configurations
+app:
+  pooling:
+    max-cab-capacity: 4
+    max-luggage-capacity: 6
+    detour-tolerance-percent: 30
+    matching-radius-km: 5.0
+    max-wait-time-minutes: 10
+    cleanup-interval-minutes: 5
+  
+  pricing:
+    base-fare: 50.0
+    per-km-rate: 10.0
+    surge-multiplier-peak: 1.5
+    surge-multiplier-normal: 1.0
+    pooling-discount-percent: 25.0
+  
+  concurrency:
+    pool-size: 50
+    queue-capacity: 1000
+    thread-name-prefix: pool-matcher-
+
+# Logging
+logging:
+  level:
+    com.airport.ridepooling: INFO
+    org.springframework.web: INFO
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  metrics:
+    export:
+      prometheus:
+        enabled: false
